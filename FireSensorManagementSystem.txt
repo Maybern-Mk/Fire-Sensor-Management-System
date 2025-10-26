@@ -1,0 +1,47 @@
+(1) SELECT Sensor_ID,Location, COUNT(*) AS Maintenance_Count FROM  [dbo].[Fire sensor maintainance log]
+WHERE  Maintenance_Required >= 1 GROUP BY Sensor_ID, Location 
+ORDER BY Maintenance_Count DESC;
+(2) Select
+AVG(Battery) 
+As Average_battery_percentage
+from [dbo].[Fire sensor maintainance log]
+(3)SELECT   Sensor_ID, Location, COUNT(*) AS Maintenance_Count
+FROM [dbo].[Fire sensor maintainance log] WHERE Maintenance_Required >= 1  GROUP BY Sensor_ID, Location   ORDER BY Maintenance_Count DESC;
+(4) Select Technician_Assigned,
+Count(*) As Task_Assigned
+from [dbo].[Fire sensor maintainance log]
+Group by Technician_Assigned
+Order By Task_Assigned
+(5) SELECT Top 5 Sensor_ID, Uptime_hrs
+from [dbo].[Fire sensor maintainance log]
+ORDER BY Uptime_hrs DESC
+(6) Select  top 1 
+Location, Count(Status) As Status_count_by_location 
+from [dbo].[Fire sensor Network_Logs] 
+where Status='Disconnected' group by Location
+(7)Select Sensor_ID, 
+Count(Reconnection_Required) As Sensorwise_Reconnection_Required 
+from [dbo].[Fire sensor Network_Logs]
+Group By Sensor_ID
+(8)Select  top 1 
+Location, Count(Status) As Status_count_by_location 
+from [dbo].[Fire sensor Network_Logs] 
+where Status='Disconnected' group by Location
+
+(9)Select Top 1 Sensor_Id,
+Avg(Latency_ms) As Average_Latency 
+from [dbo].[Fire sensor Network_Logs]
+where Packet_loss>5 
+Group By Sensor_ID
+
+(10)Select Location, 
+Count(Sensor_Id) As Number_of_Sensor 
+from [dbo].[Fire sensor maintainance log] 
+Group By Location
+
+(11)Select Sensor_ID,Technician_Assigned, 
+Avg(Uptime_hrs) As Average_Uptime 
+from [dbo].[Fire sensor maintainance log] 
+Where Technician_Assigned='T003'
+Group By Sensor_ID, Technician_Assigned
+
